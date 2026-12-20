@@ -1,7 +1,7 @@
 {
-  "name": "Mongo Guitar Academy",
-  "short_name": "Mongo Guitar",
-  "description": "Beginner acoustic guitar lessons, chord library, tuner, metronome and practice tracker.",
+  "name": "TuFfTy's Guitar Academy",
+  "short_name": "TuFfTy's Guitar",
+  "description": "TuFfTy's Guitar Academy: beginner acoustic guitar lessons, chord library, tuner, metronome and practice tracker.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
