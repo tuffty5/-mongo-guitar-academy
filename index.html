@@ -1,167 +1,39 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101310">
-<meta name="description" content="A beginner-friendly acoustic guitar learning app.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<title>Mongo Guitar Academy</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101310"><meta name="description" content="Beginner acoustic guitar lessons, chords, tuner and practice tools."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml"><title>Mongo Guitar Academy</title>
 <style>
-:root{color-scheme:dark;--bg:#101310;--panel:#1a211b;--panel2:#222b23;--line:#344235;--ink:#f4f6ef;--muted:#aab6a8;--lime:#b8f36b;--orange:#ffb45e;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#243126 0,#101310 54%);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
-header{padding:22px 18px 16px;max-width:760px;margin:auto} .eyebrow{color:var(--lime);font-size:.75rem;font-weight:800;letter-spacing:.16em}
-h1{font-size:1.8rem;line-height:1.08;margin:7px 0 8px;letter-spacing:-.04em}h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 7px}.sub{color:var(--muted);margin:0}
-main{max-width:760px;margin:auto;padding:0 14px}.hero{background:linear-gradient(135deg,#27372a,#172019);border:1px solid #435643;border-radius:22px;padding:18px;margin-bottom:15px;position:relative;overflow:hidden}
-.hero:after{content:"🎸";position:absolute;right:16px;bottom:-14px;font-size:6rem;opacity:.17;transform:rotate(-17deg)}
-.pill{display:inline-flex;background:#33442f;color:var(--lime);border:1px solid #536a46;border-radius:99px;padding:5px 10px;font-size:.75rem;font-weight:750}
-.hero p{max-width:78%;color:#d4dfd0;margin:10px 0 14px}.btn{border:0;border-radius:13px;padding:12px 15px;background:var(--lime);color:#182014;font-weight:850;font-size:.95rem;cursor:pointer}.btn.secondary{background:#344237;color:var(--ink);border:1px solid #4a5a4c}.btn.ghost{background:transparent;color:var(--lime);border:1px solid #52644f}.btn:disabled{opacity:.45}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0 18px}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}.tile strong{display:block;font-size:1.45rem;color:var(--lime)}.tile span{font-size:.82rem;color:var(--muted)}
-.section{margin:20px 0}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.link{color:var(--lime);background:none;border:0;font-weight:750;cursor:pointer}
-.lesson-list{display:grid;gap:9px}.lesson{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:13px;border-radius:15px;cursor:pointer}.lesson .num{width:36px;height:36px;display:grid;place-items:center;background:#344432;border-radius:11px;color:var(--lime);font-weight:850;flex:none}.lesson small{display:block;color:var(--muted);margin-top:2px}.lesson .tick{margin-left:auto;color:var(--lime)}
-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#111711ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
-nav button{flex:1;max-width:150px;background:none;border:0;color:var(--muted);font-size:.72rem;padding:5px;cursor:pointer}nav button b{display:block;font-size:1.2rem}nav button.active{color:var(--lime)}
-.view{display:none}.view.active{display:block}
-.chord-tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.chord-tabs button{flex:none;background:#273229;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:750}.chord-tabs button.active{background:var(--lime);color:#172014;border-color:var(--lime)}
-.chord-layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}.diagram{width:100%;max-width:230px;margin:auto}.chord-info p{color:var(--muted);font-size:.9rem}.fingers{font-size:.86rem;color:#dce6d8}
-.callout{background:#27332a;border-left:3px solid var(--lime);padding:11px 12px;border-radius:9px;color:#dce7d9;font-size:.88rem;margin:12px 0}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted)}.progress{height:9px;background:#303a31;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--lime);width:0}
-.lesson-body{color:#dce5d9}.lesson-body li{margin:7px 0}.lesson-body ol{padding-left:22px}
-.big-time{font-size:2.8rem;font-weight:850;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.tuner-note{font-size:3rem;font-weight:900;color:var(--lime);text-align:center}.meter{height:10px;border-radius:20px;background:linear-gradient(90deg,#ff7777,#b8f36b 48%,#ff7777);position:relative;margin:14px 0}.needle{position:absolute;top:-7px;left:50%;height:24px;width:3px;background:white;border-radius:5px;transform:translateX(-50%)}
-input[type=number]{background:#111711;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:9px;width:78px}
-footer{color:var(--muted);font-size:.75rem;text-align:center;padding:20px}
-@media(max-width:430px){.chord-layout{grid-template-columns:1fr}.diagram{max-width:200px}.hero p{max-width:88%}}
-</style>
-</head>
-<body>
-<header>
- <div class="eyebrow">YOUR ACOUSTIC GUITAR COACH</div>
- <h1>MONGO GUITAR<br>ACADEMY <span aria-hidden="true">🎸</span></h1>
- <p class="sub">Small steps. Clean chords. Big bloody progress.</p>
-</header>
+:root{color-scheme:dark;--bg:#101310;--panel:#1a211b;--line:#344235;--ink:#f4f6ef;--muted:#aab6a8;--lime:#b8f36b;--orange:#ffb45e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#243126,#101310 65%);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding-bottom:85px}header,main{max-width:760px;margin:auto;padding:18px}header .eyebrow{color:var(--lime);font-size:.75rem;font-weight:800;letter-spacing:.15em}h1{font-size:1.8rem;line-height:1.1;margin:6px 0}h2{font-size:1.25rem;margin:0 0 12px}.muted{color:var(--muted)}.hero,.card,.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.hero{background:linear-gradient(135deg,#27372a,#172019)}.pill{display:inline-block;background:#33442f;color:var(--lime);border-radius:30px;padding:4px 10px;font-size:.75rem;font-weight:800}.btn{background:var(--lime);color:#182014;border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer}.btn.secondary{background:#344237;color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile strong{display:block;color:var(--lime);font-size:1.4rem}.view{display:none}.view.active{display:block}.lesson{display:block;width:100%;text-align:left;background:#222b23;color:var(--ink);border:1px solid var(--line);padding:13px;border-radius:13px;margin:8px 0}.chords{display:flex;gap:8px;flex-wrap:wrap}.chords button{background:#273229;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 15px}.chords button.active{background:var(--lime);color:#172014}.big{font-size:2.6rem;font-weight:850;font-variant-numeric:tabular-nums}.progress{height:9px;background:#303a31;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--lime);width:0}label{display:block;margin:10px 0}input{accent-color:var(--lime)}nav{position:fixed;bottom:0;left:0;right:0;background:#111711f2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}nav button{flex:1;max-width:145px;background:none;border:0;color:var(--muted);padding:7px 2px;font-size:.75rem}nav button.active{color:var(--lime)}nav b{display:block;font-size:1.2rem}button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+</style></head><body>
+<header><div class="eyebrow">YOUR ACOUSTIC GUITAR COACH</div><h1>MONGO GUITAR ACADEMY 🎸</h1><p class="muted">Small steps. Clean chords. Big bloody progress.</p></header>
 <main>
-<section id="home" class="view active">
- <div class="hero">
-  <span class="pill">LEVEL 1 · COMPLETE BEGINNER</span>
-  <h2 style="font-size:1.45rem;margin:12px 0 0">Welcome to guitar camp.</h2>
-  <p>Start with the basics, learn five useful chords, then make them sound like music. No experience needed.</p>
-  <button class="btn" onclick="openLesson(0)">Start lesson 1 →</button>
- </div>
- <div class="grid">
-  <div class="tile"><strong id="progressCount">0/6</strong><span>Lessons completed</span></div>
-  <div class="tile"><strong id="practiceCount">0 min</strong><span>Practice logged</span></div>
- </div>
- <div class="section">
-  <div class="section-head"><h2>Your learning path</h2><span class="muted" id="percent">0%</span></div>
-  <div class="progress"><i id="progressBar"></i></div>
-  <div class="lesson-list" id="homeLessons"></div>
- </div>
-</section>
-
-<section id="chords" class="view">
- <div class="section-head"><h2>Chord library</h2><span class="pill">OPEN CHORDS</span></div>
- <p class="sub" style="margin-bottom:13px">Tap a chord to see where each finger goes. Numbers are finger numbers: 1 index, 2 middle, 3 ring, 4 little.</p>
- <div class="chord-tabs" id="chordTabs"></div>
- <div class="card chord-layout">
-  <div id="chordDiagram" class="diagram"></div>
-  <div class="chord-info"><h2 id="chordName">G major</h2><p id="chordDescription"></p><div class="fingers" id="chordFingers"></div></div>
- </div>
- <div class="callout"><b>Tom's tip:</b> Curl your fingertips and press just behind the metal fret. Pick each string slowly. If one buzzes, adjust your finger.</div>
- <div class="card"><h3>String order</h3><p class="muted">From thickest to thinnest: 6 = low E · 5 = A · 4 = D · 3 = G · 2 = B · 1 = high E.</p></div>
-</section>
-
-<section id="lessons" class="view">
- <div class="section-head"><h2>Lessons</h2><span class="pill">BEGINNER COURSE</span></div>
- <div class="lesson-list" id="allLessons"></div>
- <div id="lessonDetail" class="card" style="display:none;margin-top:14px"></div>
-</section>
-
-<section id="tuner" class="view">
- <h2>Chromatic tuner</h2>
- <p class="sub">Tune your acoustic guitar by listening to each string. Use a quiet room and allow microphone access.</p>
- <div class="card" style="margin-top:14px;text-align:center">
-  <div class="muted">DETECTED NOTE</div><div class="tuner-note" id="note">—</div>
-  <div id="frequency" class="muted">Microphone not started</div>
-  <div class="meter"><div class="needle" id="needle"></div></div>
-  <div id="tunerAdvice" class="muted">Select “Start tuner” and play one open string.</div>
-  <button class="btn" id="tunerButton" onclick="toggleTuner()" style="margin-top:15px">Start tuner</button>
- </div>
- <div class="card" style="margin-top:12px"><h3>Standard tuning</h3><p class="muted">6th E2 · 5th A2 · 4th D3 · 3rd G3 · 2nd B3 · 1st E4</p></div>
- <p class="muted" style="font-size:.8rem">The tuner runs in your browser. Audio processing is local; microphone access requires a secure HTTPS connection.</p>
-</section>
-
-<section id="practice" class="view">
- <h2>Practice tracker</h2>
- <p class="sub">Consistency beats marathon sessions. Ten focused minutes is a solid start.</p>
- <div class="card" style="margin-top:14px;text-align:center">
-  <div class="muted">PRACTICE TIMER</div><div class="big-time" id="timer">10:00</div>
-  <div class="row" style="margin-top:10px"><button class="btn" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn secondary" onclick="resetTimer()">Reset</button></div>
-  <div class="row" style="justify-content:center;margin-top:12px"><label class="muted">Minutes <input id="minutes" type="number" min="1" max="90" value="10"></label><button class="btn ghost" onclick="setMinutes()">Set</button></div>
- </div>
- <div class="card" style="margin-top:12px"><h3>Today's practice checklist</h3>
-  <label><input type="checkbox"> Tune all six strings</label><br><br>
-  <label><input type="checkbox"> Form G, C and D chords</label><br><br>
-  <label><input type="checkbox"> Pick each string clearly</label><br><br>
-  <label><input type="checkbox"> Practise slow chord changes</label>
- </div>
- <div class="card" style="margin-top:12px"><h3>Log extra practice</h3><div class="row"><input id="logMinutes" type="number" min="1" max="240" value="10"><button class="btn" onclick="logPractice()">Add minutes</button></div><p class="muted" id="logMessage">Your practice total is saved on this device.</p></div>
-</section>
-<footer>Mongo Guitar Academy · Built for beginners · Keep it fun and play gently.</footer>
-</main>
-<nav>
- <button class="active" data-view="home" onclick="showView('home',this)"><b>⌂</b>Home</button>
- <button data-view="chords" onclick="showView('chords',this)"><b>♫</b>Chords</button>
- <button data-view="lessons" onclick="showView('lessons',this)"><b>▤</b>Lessons</button>
- <button data-view="tuner" onclick="showView('tuner',this)"><b>◎</b>Tuner</button>
- <button data-view="practice" onclick="showView('practice',this)"><b>◷</b>Practice</button>
-</nav>
+<section id="home" class="view active"><div class="hero"><span class="pill">LEVEL 1 · COMPLETE BEGINNER</span><h2 style="margin-top:12px">Welcome to guitar camp.</h2><p>Start with the basics, learn five useful chords, then make them sound like music. No experience needed.</p><button class="btn" onclick="show('lessons')">Start learning →</button></div><div class="grid"><div class="tile"><strong id="done">0/6</strong><span class="muted">Lessons completed</span></div><div class="tile"><strong id="minutes">0 min</strong><span class="muted">Practice logged</span></div></div><div class="card"><b>Your learning path</b><p class="muted" id="milestone">Complete your first lesson to begin.</p><div class="progress"><i id="bar"></i></div></div></section>
+<section id="lessons" class="view"><h2>Beginner lessons</h2><div id="lessonList"></div><div class="card" id="detail" hidden></div></section>
+<section id="chords" class="view"><h2>Chord library</h2><p class="muted">Tap a chord for its fingering. Finger numbers: 1 index, 2 middle, 3 ring, 4 little.</p><div class="chords" id="chordTabs"></div><div class="card"><h2 id="chordName">G major</h2><p id="chordInfo" class="muted"></p><p class="muted">String order, thickest to thinnest: E · A · D · G · B · E.</p></div></section>
+<section id="practice" class="view"><h2>Practice tracker</h2><div class="card" style="text-align:center"><div class="muted">PRACTICE TIMER</div><div class="big" id="timer">10:00</div><button class="btn" id="start" onclick="toggleTimer()">Start</button> <button class="btn secondary" onclick="resetTimer()">Reset</button><p><label>Minutes <input id="mins" type="number" min="1" max="90" value="10"></label><button class="btn secondary" onclick="setTimer()">Set</button></p></div><div class="card"><h3>Today's checklist</h3><label><input type="checkbox"> Tune all six strings</label><label><input type="checkbox"> Form G, C and D chords</label><label><input type="checkbox"> Pick each string clearly</label><label><input type="checkbox"> Practise slow chord changes</label><button class="btn secondary" onclick="document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false)">Reset checklist</button></div><div class="card"><h3>Log extra practice</h3><input id="log" type="number" min="1" max="240" value="10"> <button class="btn" onclick="logPractice()">Add minutes</button><p class="muted" id="message">Your progress is saved on this device.</p></div></section>
+<section id="tuner" class="view"><h2>Chromatic tuner</h2><div class="card" style="text-align:center"><div class="muted">DETECTED NOTE</div><div class="big" id="note">—</div><p id="freq" class="muted">Microphone not started</p><button class="btn" onclick="toggleTuner()" id="tunerBtn">Start tuner</button><p class="muted">Standard tuning: E2 · A2 · D3 · G3 · B3 · E4. Microphone access requires HTTPS.</p></div></section>
+</main><nav><button class="active" onclick="show('home',this)"><b>⌂</b>Home</button><button onclick="show('chords',this)"><b>♫</b>Chords</button><button onclick="show('lessons',this)"><b>▤</b>Lessons</button><button onclick="show('tuner',this)"><b>◎</b>Tuner</button><button onclick="show('practice',this)"><b>◷</b>Practice</button></nav>
 <script>
 const lessons=[
- {title:"Meet your guitar",time:"5 min",desc:"Learn the parts of the guitar, how to hold it, and the names of the strings.",steps:["Sit comfortably with the guitar body resting on your leg.","Keep your shoulders relaxed and the neck angled slightly upward.","Count the strings from the thinnest (1) to the thickest (6).","Memorise standard tuning: E A D G B E, from thick to thin."],task:"Point to the body, neck, frets, tuning pegs and sound hole."},
- {title:"Tune and make your first sounds",time:"8 min",desc:"Get comfortable holding a pick and plucking individual strings.",steps:["Hold the pick gently between thumb and index finger; leave a little tip showing.","Use a relaxed wrist. Do not squeeze hard.","Pluck each open string one at a time.","Use the tuner to bring each string to E A D G B E."],task:"Play each open string slowly without touching the frets."},
- {title:"Your first chord: Em",time:"8 min",desc:"Two fingers make a full, rich E minor chord.",steps:["Place middle finger (2) on the 2nd fret of the A string (5th string).","Place ring finger (3) on the 2nd fret of the D string (4th string).","Let all other strings ring open.","Strum gently across all six strings and listen for a clear sound."],task:"Lift your fingers, rebuild Em, then strum it five times."},
- {title:"Meet G, C and D",time:"12 min",desc:"These three chords unlock loads of songs.",steps:["Learn the G, C and D shapes in the Chords tab.","Place fingertips close behind the fret wire, not on top of it.","Play each string in the chord individually to check for buzzing.","Strum down slowly once the notes ring clearly."],task:"Form each chord, pause, then strum four slow downstrokes."},
- {title:"Your first chord changes",time:"10 min",desc:"Move between two chords without rushing.",steps:["Form Em and strum four slow downstrokes.","Stop, relax your hand, then form G.","Repeat Em to G ten times, aiming for relaxed movement.","Try G to C when the first change feels comfortable."],task:"Do five clean Em-to-G changes. Accuracy matters more than speed."},
- {title:"Your first strumming pattern",time:"10 min",desc:"Build a steady rhythm with simple downstrokes.",steps:["Count out loud: 1, 2, 3, 4 at a comfortable pace.","Strum down once on each number.","Keep your arm moving smoothly and use a small motion.","Try the same pattern on Em, G, C and D."],task:"Play four beats each on Em, G, C and D. Repeat three rounds."}
+["Meet your guitar","5 min","Learn the parts of the guitar, how to hold it, and the names of the strings.",["Sit comfortably with the guitar resting on your leg.","Keep shoulders relaxed and the neck angled slightly upward.","Count strings from thinnest (1) to thickest (6).","Memorise standard tuning: E A D G B E, from thick to thin."],"Point to the body, neck, frets, tuning pegs and sound hole."],
+["Tune and make your first sounds","8 min","Get comfortable holding a pick and plucking individual strings.",["Hold the pick gently between thumb and index finger.","Use a relaxed wrist; do not squeeze hard.","Pluck each open string one at a time.","Use the tuner to bring each string to E A D G B E."],"Play each open string slowly without touching the frets."],
+["Your first chord: Em","8 min","Two fingers make a full, rich E minor chord.",["Place middle finger on the 2nd fret of the A string.","Place ring finger on the 2nd fret of the D string.","Let all other strings ring open.","Strum gently across all six strings."],"Lift your fingers, rebuild Em, then strum it five times."],
+["Meet G, C and D","12 min","These three chords unlock loads of songs.",["Learn the G, C and D shapes in the Chords tab.","Place fingertips close behind the fret wire.","Play each string individually to check for buzzing.","Strum down slowly once the notes ring clearly."],"Form each chord, pause, then strum four slow downstrokes."],
+["Your first chord changes","10 min","Move between two chords without rushing.",["Form Em and strum four slow downstrokes.","Stop, relax your hand, then form G.","Repeat Em to G ten times.","Try G to C when the first change feels comfortable."],"Do five clean Em-to-G changes. Accuracy matters more than speed."],
+["Your first strumming pattern","10 min","Build a steady rhythm with simple downstrokes.",["Count 1, 2, 3, 4 at a comfortable pace.","Strum down once on each number.","Keep your arm moving smoothly.","Try the same pattern on Em, G, C and D."],"Play four beats each on Em, G, C and D. Repeat three rounds."]
 ];
-const chords=[
- {name:"G major",short:"G",desc:"Bright and full. A very common guitar chord.",fingers:"2: 6th string, fret 3 · 1: 5th string, fret 2 · 3: 1st string, fret 3",frets:[3,2,0,0,0,3],dots:[[6,3,2],[5,2,1],[1,3,3]]},
- {name:"C major",short:"C",desc:"Warm and familiar. Avoid striking the low E string.",fingers:"3: 5th string, fret 3 · 2: 4th string, fret 2 · 1: 2nd string, fret 1",frets:[null,3,2,0,1,0],dots:[[5,3,3],[4,2,2],[2,1,1]]},
- {name:"D major",short:"D",desc:"A bright chord. Strum from the D string down.",fingers:"1: 3rd string, fret 2 · 3: 2nd string, fret 3 · 2: 1st string, fret 2",frets:[null,null,0,2,3,2],dots:[[3,2,1],[2,3,3],[1,2,2]]},
- {name:"E minor",short:"Em",desc:"An easy, mellow chord using just two fingers.",fingers:"2: 5th string, fret 2 · 3: 4th string, fret 2",frets:[0,2,2,0,0,0],dots:[[5,2,2],[4,2,3]]},
- {name:"A minor",short:"Am",desc:"A gentle-sounding chord. Avoid the low E string.",fingers:"2: 4th string, fret 2 · 3: 3rd string, fret 2 · 1: 2nd string, fret 1",frets:[null,0,2,2,1,0],dots:[[4,2,2],[3,2,3],[2,1,1]]}
-];
-let completed=JSON.parse(localStorage.getItem("mga-completed")||"[]");
-let practice=Number(localStorage.getItem("mga-practice")||0);
-function save(){localStorage.setItem("mga-completed",JSON.stringify(completed));localStorage.setItem("mga-practice",String(practice));renderProgress()}
-function renderProgress(){let n=completed.length,p=Math.round(n/lessons.length*100);document.getElementById("progressCount").textContent=n+"/"+lessons.length;document.getElementById("practiceCount").textContent=practice+" min";document.getElementById("percent").textContent=p+"%";document.getElementById("progressBar").style.width=p+"%";renderLessons()}
-function lessonList(){return lessons.map((l,i)=>`<button class="lesson" onclick="openLesson(${i})"><span class="num">${completed.includes(i)?"✓":i+1}</span><span><b>${l.title}</b><small>${l.time} · ${l.desc}</small></span><span class="tick">${completed.includes(i)?"✓":"›"}</span></button>`).join("")}
-function renderLessons(){document.getElementById("homeLessons").innerHTML=lessonList();document.getElementById("allLessons").innerHTML=lessonList()}
-function showView(id,btn){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===btn));}
-function openLesson(i){showView("lessons",document.querySelector('[data-view="lessons"]'));let l=lessons[i],d=document.getElementById("lessonDetail");d.style.display="block";d.innerHTML=`<span class="pill">LESSON ${i+1} · ${l.time}</span><h2 style="margin-top:12px">${l.title}</h2><p class="muted">${l.desc}</p><div class="lesson-body"><ol>${l.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="callout"><b>Your mission:</b> ${l.task}</div></div><button class="btn" onclick="completeLesson(${i})">${completed.includes(i)?"Completed ✓":"Mark lesson complete"}</button>`;d.scrollIntoView({behavior:"smooth",block:"start"})}
-function completeLesson(i){if(!completed.includes(i))completed.push(i);save();openLesson(i)}
-function drawChord(c){let x0=35,y0=30,dx=31,dy=34;let svg=`<svg viewBox="0 0 230 205" role="img" aria-label="${c.name} chord diagram"><text x="20" y="17" fill="#aab6a8" font-size="10">6</text><text x="51" y="17" fill="#aab6a8" font-size="10">5</text><text x="82" y="17" fill="#aab6a8" font-size="10">4</text><text x="113" y="17" fill="#aab6a8" font-size="10">3</text><text x="144" y="17" fill="#aab6a8" font-size="10">2</text><text x="175" y="17" fill="#aab6a8" font-size="10">1</text>`;
- for(let s=0;s<6;s++){let x=x0+s*dx;svg+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+4*dy}" stroke="#d5dfd1" stroke-width="${s===0?3:1.5}"/>`;let f=c.frets[s];svg+=`<text x="${x}" y="184" text-anchor="middle" fill="${f===null?"#ffb45e":"#b8f36b"}" font-size="15" font-weight="bold">${f===null?"×":f===0?"○":""}</text>`}
- for(let f=0;f<=4;f++)svg+=`<line x1="${x0}" y1="${y0+f*dy}" x2="${x0+5*dx}" y2="${y0+f*dy}" stroke="#d5dfd1" stroke-width="${f===0?4:1.5}"/>`;
- c.dots.forEach(([s,f,n])=>{let x=x0+(6-s)*dx,y=y0+(f-.5)*dy;svg+=`<circle cx="${x}" cy="${y}" r="10" fill="#b8f36b"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#172014" font-size="11" font-weight="bold">${n}</text>`});
- return svg+"</svg>"}
-function selectChord(i){let c=chords[i];document.querySelectorAll(".chord-tabs button").forEach((b,j)=>b.classList.toggle("active",i===j));document.getElementById("chordDiagram").innerHTML=drawChord(c);document.getElementById("chordName").textContent=c.name;document.getElementById("chordDescription").textContent=c.desc;document.getElementById("chordFingers").textContent=c.fingers}
-document.getElementById("chordTabs").innerHTML=chords.map((c,i)=>`<button onclick="selectChord(${i})">${c.short}</button>`).join("");
-selectChord(0);renderLessons();renderProgress();
-
-let seconds=600,timerId=null;
-function displayTimer(){document.getElementById("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
-function setMinutes(){let m=Math.max(1,Math.min(90,Number(document.getElementById("minutes").value)||10));seconds=m*60;displayTimer();if(timerId)toggleTimer()}
-function toggleTimer(){let b=document.getElementById("timerStart");if(timerId){clearInterval(timerId);timerId=null;b.textContent="Resume"}else{b.textContent="Pause";timerId=setInterval(()=>{if(seconds>0){seconds--;displayTimer()}else{clearInterval(timerId);timerId=null;b.textContent="Start";practice+=10;save();alert("Practice session complete. Nice work!")}},1000)}}
-function resetTimer(){if(timerId){clearInterval(timerId);timerId=null}seconds=Number(document.getElementById("minutes").value||10)*60;displayTimer();document.getElementById("timerStart").textContent="Start"}
-function logPractice(){let n=Math.max(1,Math.min(240,Number(document.getElementById("logMinutes").value)||0));practice+=n;save();document.getElementById("logMessage").textContent=`Added ${n} minutes. Total: ${practice} minutes.`}
-displayTimer();
-
-let audioCtx=null,stream=null,raf=null;
-async function toggleTuner(){if(stream){stopTuner();return}try{stream=await navigator.mediaDevices.getUserMedia({audio:true});audioCtx=new (window.AudioContext||window.webkitAudioContext)();let source=audioCtx.createMediaStreamSource(stream),analyser=audioCtx.createAnalyser();analyser.fftSize=4096;source.connect(analyser);let data=new Float32Array(analyser.fftSize);document.getElementById("tunerButton").textContent="Stop tuner";function detect(){analyser.getFloatTimeDomainData(data);let rms=Math.sqrt(data.reduce((a,v)=>a+v*v,0)/data.length);if(rms>.012){let f=autoCorrelate(data,audioCtx.sampleRate);if(f>65&&f<400){let midi=Math.round(69+12*Math.log2(f/440)),names=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],name=names[(midi%12+12)%12],oct=Math.floor(midi/12)-1,target=440*Math.pow(2,(midi-69)/12),cents=Math.round(1200*Math.log2(f/target));document.getElementById("note").textContent=name+oct;document.getElementById("frequency").textContent=f.toFixed(1)+" Hz · "+(cents>0?"+":"")+cents+" cents";document.getElementById("needle").style.left=Math.max(3,Math.min(97,50+cents/2))+"%";document.getElementById("tunerAdvice").textContent=Math.abs(cents)<5?"In tune. Lovely stuff.":cents<0?"Too flat — tighten the string slightly.":"Too sharp — loosen the string slightly."}}else{document.getElementById("frequency").textContent="Listening… play one string"}raf=requestAnimationFrame(detect)}detect()}catch(e){document.getElementById("tunerAdvice").textContent="Could not access the microphone. Allow microphone permission and open this app over HTTPS.";stopTuner()}}
-function autoCorrelate(buf,sr){let size=buf.length,r1=0,r2=size-1,th=0.2;for(let i=0;i<size/2;i++){if(Math.abs(buf[i])<th){r1=i;break}}for(let i=1;i<size/2;i++){if(Math.abs(buf[size-i])<th){r2=size-i;break}}let b=buf.slice(r1,r2),n=b.length,c=new Array(n).fill(0);for(let lag=0;lag<n;lag++){for(let i=0;i<n-lag;i++)c[lag]+=b[i]*b[i+lag]}let d=0;while(c[d]>c[d+1])d++;let max=-1,pos=-1;for(let i=d;i<n;i++){if(c[i]>max){max=c[i];pos=i}}let x1=c[pos-1],x2=c[pos],x3=c[pos+1],a=(x1-x3)/(2*(2*x2-x1-x3));return sr/(pos+a)}
-function stopTuner(){if(raf)cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());if(audioCtx)audioCtx.close();stream=null;audioCtx=null;document.getElementById("tunerButton").textContent="Start tuner";document.getElementById("frequency").textContent="Microphone stopped"}
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-</script>
-</body></html>
+let completed=JSON.parse(localStorage.getItem("mga-completed")||"[]"),practice=Number(localStorage.getItem("mga-practice")||0);
+function save(){localStorage.setItem("mga-completed",JSON.stringify(completed));localStorage.setItem("mga-practice",practice);render()}
+function render(){document.getElementById("done").textContent=completed.length+"/6";document.getElementById("minutes").textContent=practice+" min";document.getElementById("bar").style.width=(completed.length/6*100)+"%";document.getElementById("milestone").textContent=completed.length===6?"Course complete — brilliant work!":completed.length? "Next up: "+lessons.find((x,i)=>!completed.includes(i))[0]:"Complete your first lesson to begin.";document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>'<button class="lesson" onclick="openLesson('+i+')"><b>'+(completed.includes(i)?"✓ ":""+(i+1)+". ")+l[0]+'</b><br><small class="muted">'+l[1]+' · '+l[2]+'</small></button>').join("")}
+function openLesson(i){let l=lessons[i],d=document.getElementById("detail");d.hidden=false;d.innerHTML='<span class="pill">LESSON '+(i+1)+' · '+l[1]+'</span><h2>'+l[0]+'</h2><p class="muted">'+l[2]+'</p><ol>'+l[3].map(x=>'<li>'+x+'</li>').join("")+'</ol><p><b>Your mission:</b> '+l[4]+'</p><button class="btn" onclick="complete('+i+')">'+(completed.includes(i)?"Completed ✓":"Mark lesson complete")+'</button>'}
+function complete(i){if(!completed.includes(i))completed.push(i);save();openLesson(i)}
+function show(id,btn){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===btn))}
+const chords=[["G major","2: 6th string fret 3 · 1: 5th string fret 2 · 3: 1st string fret 3. Bright and full."],["C major","3: 5th string fret 3 · 2: 4th string fret 2 · 1: 2nd string fret 1. Avoid the low E string."],["D major","1: 3rd string fret 2 · 3: 2nd string fret 3 · 2: 1st string fret 2. Strum from D down."],["E minor","2: 5th string fret 2 · 3: 4th string fret 2. Easy and mellow."],["A minor","2: 4th string fret 2 · 3: 3rd string fret 2 · 1: 2nd string fret 1. Avoid low E."]];
+document.getElementById("chordTabs").innerHTML=chords.map((c,i)=>'<button onclick="selectChord('+i+',this)">'+c[0].split(" ")[0]+'</button>').join("");
+function selectChord(i,b){document.querySelectorAll(".chords button").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("chordName").textContent=chords[i][0];document.getElementById("chordInfo").textContent=chords[i][1]}selectChord(0,document.querySelector(".chords button"));
+let secs=600,interval=null,initial=600;function display(){document.getElementById("timer").textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0")}
+function toggleTimer(){if(interval){clearInterval(interval);interval=null;document.getElementById("start").textContent="Resume"}else{document.getElementById("start").textContent="Pause";interval=setInterval(()=>{if(secs>0){secs--;display()}else{clearInterval(interval);interval=null;practice+=Math.max(1,Math.round((initial-secs)/60));save();document.getElementById("start").textContent="Start"}},1000)}}
+function resetTimer(){clearInterval(interval);interval=null;secs=initial=Math.max(1,Math.min(90,Number(document.getElementById("mins").value)||10))*60;display();document.getElementById("start").textContent="Start"}
+function setTimer(){resetTimer()}
+function logPractice(){let n=Math.max(1,Math.min(240,Number(document.getElementById("log").value)||10));practice+=n;save();document.getElementById("message").textContent="Added "+n+" minutes."}
+let audio=null,stream=null,raf=null;async function toggleTuner(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;if(audio)audio.close();audio=null;cancelAnimationFrame(raf);document.getElementById("tunerBtn").textContent="Start tuner";document.getElementById("freq").textContent="Microphone stopped";return}try{stream=await navigator.mediaDevices.getUserMedia({audio:true});audio=new AudioContext();let src=audio.createMediaStreamSource(stream),an=audio.createAnalyser();an.fftSize=4096;src.connect(an);let data=new Float32Array(an.fftSize);document.getElementById("tunerBtn").textContent="Stop tuner";function detect(){an.getFloatTimeDomainData(data);let best=0,score=0;for(let lag=35;lag<900;lag++){let s=0;for(let j=0;j<data.length-lag;j+=4)s+=data[j]*data[j+lag];if(s>score){score=s;best=lag}}if(best){let f=audio.sampleRate/best,m=Math.round(69+12*Math.log2(f/440)),names=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];document.getElementById("note").textContent=names[(m%12+12)%12]+(Math.floor(m/12)-1);document.getElementById("freq").textContent=f.toFixed(1)+" Hz"}raf=requestAnimationFrame(detect)}detect()}catch(e){document.getElementById("freq").textContent="Microphone unavailable. Allow access and use HTTPS."}}
+render();display();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
