@@ -1,0 +1,19 @@
+{
+  "name": "Mongo Guitar Academy",
+  "short_name": "Mongo Guitar",
+  "description": "Beginner acoustic guitar lessons, chords, tuner and practice tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101310",
+  "theme_color": "#101310",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
