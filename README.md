@@ -31,3 +31,8 @@ Lesson completion and practice minutes are stored in the browser's local storage
 
 ## Notes
 This is a web app/PWA package, not a signed native iOS `.ipa` or an App Store submission. The project must be hosted over HTTPS before the PWA can be installed and its service worker/offline cache activated.
+
+
+## Deployment
+
+GitHub Pages is deployed automatically from the `main` branch using the workflow in `.github/workflows/pages.yml`. The workflow enables Pages and publishes the repository root whenever website files are updated.
